@@ -1,0 +1,237 @@
+{
+  "info": {
+    "name": "Todo Planner API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "API collection for Todo Planner application"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the server is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Todos",
+      "item": [
+        {
+          "name": "Get All Todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos?status=todo",
+              "host": ["{{base_url}}"],
+              "path": ["todos"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "todo",
+                  "description": "Filter todos by status (todo, in_progress, completed)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retrieve all todos with optional status filtering"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Todo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Todo Item\",\n  \"description\": \"This is a sample todo description\",\n  \"status\": \"todo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/todos",
+              "host": ["{{base_url}}"],
+              "path": ["todos"]
+            },
+            "description": "Create a new todo item. Status can be 'todo', 'in_progress', or 'completed'."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Todo by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/:id",
+              "host": ["{{base_url}}"],
+              "path": ["todos", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "todo_id_here",
+                  "description": "ID of the todo to retrieve"
+                }
+              ]
+            },
+            "description": "Retrieve a specific todo by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Todo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Todo Title\",\n  \"description\": \"Updated description\",\n  \"status\": \"in_progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/todos/:id",
+              "host": ["{{base_url}}"],
+              "path": ["todos", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "todo_id_here",
+                  "description": "ID of the todo to update"
+                }
+              ]
+            },
+            "description": "Update an existing todo. Only include fields that need to be updated."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Todo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/:id",
+              "host": ["{{base_url}}"],
+              "path": ["todos", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "todo_id_here",
+                  "description": "ID of the todo to delete"
+                }
+              ]
+            },
+            "description": "Delete a todo by ID. Returns 204 No Content on success."
+          },
+          "response": []
+        },
+        {
+          "name": "Download Todo Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/report?startDate=2023-01-01&endDate=2023-12-31&status=completed",
+              "host": ["{{base_url}}"],
+              "path": ["todos", "report"],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2023-01-01",
+                  "description": "Start date in YYYY-MM-DD format (required)"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2023-12-31",
+                  "description": "End date in YYYY-MM-DD format (required)"
+                },
+                {
+                  "key": "status",
+                  "value": "completed",
+                  "description": "Filter by status (optional)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Download a PDF report of todos within a date range. The report will be downloaded as a PDF file."
+          },
+          "response": []
+        },
+        {
+          "name": "Stream Todo PDF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/todos/:id/pdf",
+              "host": ["{{base_url}}"],
+              "path": ["todos", ":id", "pdf"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "todo_id_here",
+                  "description": "ID of the todo to generate PDF for"
+                }
+              ]
+            },
+            "description": "Stream a PDF version of a specific todo. The PDF will be streamed directly to the client."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api",
+      "type": "string",
+      "description": "Base URL for the API"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": ["// You can add pre-request scripts here"]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// You can add test scripts here",
+          "pm.test(\"Status code is 2xx\", function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+          "});"
+        ]
+      }
+    }
+  ]
+}

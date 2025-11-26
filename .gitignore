@@ -1,0 +1,19 @@
+# Root node modules
+node_modules/
+
+# Frontend node modules
+frontend/node_modules/
+
+# Backend node modules
+backend/node_modules/
+
+# Logs
+logs/
+*.log
+
+# Build folders
+frontend/dist/
+frontend/build/
+
+backend/dist/
+backend/build/
